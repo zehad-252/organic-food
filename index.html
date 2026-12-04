@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<!-- Organic Food homepage. index.html = content, style.css = look, script.js = behavior. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organic Food | Fresh organic groceries and healthy kitchen</title>
+  <meta name="description" content="Shop fresh organic fruit, vegetables and meat, or order healthy meals from our kitchen.">
+  <!-- Google Fonts: Fraunces for headings, Figtree for text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== HEADER: top bar, logo, search, cart, menu ========== -->
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar-row">
+        <p>Free delivery on orders over $25</p>
+        <p>Open every day, 7am to 10pm</p>
+      </div>
+    </div>
+
+    <div class="container header-row">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33C7 17 17 8 34 6c0 17-9 27-27 27z" fill="currentColor"/><path d="M7 33 22 18" stroke="#FBF7EE" stroke-width="2.5" stroke-linecap="round"/></svg>
+        Organic Food
+      </a>
+
+      <!-- Search bar: results filter as you type -->
+      <form class="search" id="search-form" role="search">
+        <label class="visually-hidden" for="search-input">Search products</label>
+        <input type="search" id="search-input" placeholder="Search mango, broccoli, avocado" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="header-actions">
+        <!-- Opens the cart panel -->
+        <button class="cart-btn" id="cart-open" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
+          Cart <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <!-- Menu button: shown on phones and tablets only -->
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="visually-hidden">Menu</span>
+          <span class="bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation: a row on desktop, a drop-down list on phones -->
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <div class="container nav-list">
+        <a href="#products">Shop all</a>
+        <a href="#categories">Categories</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#about">Why us</a>
+        <a href="#kitchen">Healthy kitchen</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ========== HERO: welcome message and 3D photo stage ========== -->
+    <section class="hero container" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Fresh organic food, grown with care.</h1>
+        <p class="lead">Shop farm-direct fruit and vegetables for your kitchen, or order a healthy meal from our own kitchen.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#products">Shop fresh produce</a>
+          <a class="btn btn-ghost" href="#kitchen">Order a healthy meal</a>
+        </div>
+      </div>
+
+      <!-- 3D stage: move the mouse over it and the photos tilt -->
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="stage-inner" id="stage-inner">
+          <div class="stage-plate"></div>
+          <img class="hero-photo" src="images/mango-leaf.webp" alt="">
+          <img class="float float-1" src="images/watermelon.webp" alt="">
+          <img class="float float-2" src="images/avocado.webp" alt="">
+          <div class="stage-badge">Fresh picks daily</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BENEFITS: why customers choose us ========== -->
+    <section class="benefits container" id="about" aria-labelledby="benefits-title">
+      <h2 class="visually-hidden" id="benefits-title">Why shop with us</h2>
+      <ul class="benefit-list">
+        <li><span class="benefit-icon" aria-hidden="true">🌿</span><h3>Organic farm sourcing</h3><p>We buy from growers who farm without synthetic pesticides.</p></li>
+        <li><span class="benefit-icon" aria-hidden="true">🚚</span><h3>Free delivery</h3><p>Orders over $25 arrive at your door at no extra cost.</p></li>
+        <li><span class="benefit-icon" aria-hidden="true">🏷️</span><h3>Weekly harvest deals</h3><p>New seasonal offers on fresh produce every week.</p></li>
+        <li><span class="benefit-icon" aria-hidden="true">🥗</span><h3>Healthy kitchen</h3><p>Salads, bowls and juices made fresh every day.</p></li>
+      </ul>
+    </section>
+
+    <!-- ========== CATEGORIES: a card filters the product list ========== -->
+    <section class="categories container" id="categories" aria-labelledby="cat-title">
+      <div class="section-head">
+        <h2 id="cat-title">Shop by category</h2>
+        <a class="text-link" href="#products">See all products</a>
+      </div>
+      <div class="category-grid">
+        <button class="category-card" type="button" data-shop="Fruits">
+          <img src="images/lychee.jpg" alt="">
+          <span><strong>Fruits</strong>Sweet, ripe and seasonal</span>
+        </button>
+        <button class="category-card" type="button" data-shop="Vegetables">
+          <img src="images/beetroot.jpg" alt="">
+          <span><strong>Vegetables</strong>Crisp and farm fresh</span>
+        </button>
+        <button class="category-card" type="button" data-shop="Meat">
+          <img src="images/goat.jpg" alt="">
+          <span><strong>Organic meat</strong>Cuts from responsible farms</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== PRODUCTS: filter chips, search results and grid ========== -->
+    <section class="products container" id="products" aria-labelledby="prod-title">
+      <div class="section-head">
+        <h2 id="prod-title">Fresh picks this week</h2>
+      </div>
+      <!-- Chips: script.js reads data-filter and sets aria-pressed -->
+      <div class="chips" role="group" aria-label="Filter by category">
+        <button class="chip" type="button" data-filter="All" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="Fruits" aria-pressed="false">Fruits</button>
+        <button class="chip" type="button" data-filter="Vegetables" aria-pressed="false">Vegetables</button>
+        <button class="chip" type="button" data-filter="Meat" aria-pressed="false">Meat</button>
+      </div>
+      <!-- script.js fills this grid with product cards -->
+      <div class="product-grid" id="product-grid"></div>
+      <p class="no-results" id="no-results" hidden>No products match your search. Try a different word.</p>
+    </section>
+
+    <!-- ========== PROMO BANNER: this week's offer ========== -->
+    <section class="promo container" aria-labelledby="promo-title">
+      <div>
+        <h2 id="promo-title">Harvest week: 20% off all vegetables</h2>
+        <p>Stock up on greens, roots and beans while they are at their best.</p>
+      </div>
+      <button class="btn btn-light" type="button" data-shop="Vegetables">Shop vegetables</button>
+    </section>
+
+    <!-- ========== KITCHEN: the healthy restaurant side ========== -->
+    <section class="kitchen container" id="kitchen" aria-labelledby="kitchen-title">
+      <div>
+        <h2 id="kitchen-title">Hungry? Order from our healthy kitchen.</h2>
+        <p>Bowls, salads and fresh juices, made daily with the same organic produce you find in our store.</p>
+      </div>
+      <a class="btn btn-primary" href="#contact">Order a meal</a>
+    </section>
+
+    <!-- ========== RECIPES: a short food blog ========== -->
+    <section class="recipes container" id="recipes" aria-labelledby="rec-title">
+      <div class="section-head">
+        <h2 id="rec-title">Recipes and healthy ideas</h2>
+      </div>
+      <div class="recipe-grid">
+        <article class="recipe-card">
+          <img src="images/papaya.jpg" alt="Sliced papaya with black seeds">
+          <div class="recipe-body">
+            <p class="meta">15 minutes, serves 2</p>
+            <h3>Papaya and lime breakfast bowl</h3>
+            <p>Sweet papaya, a squeeze of lime and a sprinkle of seeds make a light start to the day.</p>
+            <a class="text-link" href="#recipes">Read the recipe</a>
+          </div>
+        </article>
+        <article class="recipe-card">
+          <img src="images/garlic.webp" alt="Fresh garlic bulb">
+          <div class="recipe-body">
+            <p class="meta">25 minutes, serves 3</p>
+            <h3>Garlic and greens stir-fry</h3>
+            <p>A quick pan dish with garlic, seasonal greens and a little olive oil.</p>
+            <a class="text-link" href="#recipes">Read the recipe</a>
+          </div>
+        </article>
+        <article class="recipe-card">
+          <img src="images/orange.jpg" alt="Whole oranges and orange slices">
+          <div class="recipe-body">
+            <p class="meta">5 minutes, serves 1</p>
+            <h3>Orange and ginger morning juice</h3>
+            <p>Fresh oranges and grated ginger make a bright, zesty start to your morning.</p>
+            <a class="text-link" href="#recipes">Read the recipe</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER: store details and newsletter ========== -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Organic Food</p>
+        <p>Organic groceries and healthy meals, from our farm partners to your table.</p>
+      </div>
+      <div>
+        <h2>Shop</h2>
+        <ul>
+          <li><a href="#products">All products</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#kitchen">Healthy kitchen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help</h2>
+        <ul>
+          <li>Call 555-0142</li>
+          <li>hello@organicfood.example</li>
+          <li>Delivery every day</li>
+        </ul>
+      </div>
+      <form class="newsletter" id="newsletter">
+        <h2>Get weekly deals</h2>
+        <div class="newsletter-row">
+          <label class="visually-hidden" for="email">Email address</label>
+          <input type="email" id="email" placeholder="you@example.com" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </div>
+        <p class="form-note" id="news-msg" role="status"></p>
+      </form>
+    </div>
+    <p class="copyright container">© 2026 Organic Food. All rights reserved.</p>
+  </footer>
+
+  <!-- ========== CART: a side panel (native dialog element) ========== -->
+  <dialog class="cart" id="cart" aria-labelledby="cart-title">
+    <div class="cart-head">
+      <h2 id="cart-title">Your cart</h2>
+      <button class="icon-btn" id="cart-close" type="button" aria-label="Close cart">&times;</button>
+    </div>
+    <p class="cart-empty" id="cart-empty">Your cart is empty. Add some fresh picks.</p>
+    <ul class="cart-list" id="cart-items"></ul>
+    <div class="cart-foot">
+      <p class="cart-total"><span>Total</span><strong id="cart-total">$0.00</strong></p>
+      <button class="btn btn-primary btn-block" id="checkout" type="button">Checkout</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
